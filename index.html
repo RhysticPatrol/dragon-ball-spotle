@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Ball Z Spotle</title>
+    <!-- Use a modern Google Font like Roboto or Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-bg"></div>
+
+    <header>
+        <h1>DBZ Spotle</h1>
+        <p>Guess the daily Dragon Ball character!</p>
+        <p class="attempts-text">Attempts: <span id="attempts-count">0</span> / 6</p>
+    </header>
+
+    <main>
+        <div class="search-container">
+            <input type="text" id="guess-input" placeholder="Enter character name..." autocomplete="off">
+            <ul id="autocomplete-list" class="autocomplete-items"></ul>
+            <button id="guess-btn">Guess</button>
+        </div>
+
+        <div class="game-board">
+            <div class="board-header">
+                <div>Character</div>
+                <div>Gender</div>
+                <div>Species</div>
+                <div>Affiliation</div>
+                <div>Debut Saga</div>
+                <div>Transform?</div>
+            </div>
+            <div id="guesses-container">
+                <!-- Guessed rows will be dynamically injected here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for game over / win -->
+    <div id="game-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modal-title">You Win!</h2>
+            <p id="modal-message">The character was Goku.</p>
+            <div class="share-container">
+                <button id="share-btn">Share Result</button>
+                <div id="share-toast" class="hidden">Copied to clipboard!</div>
+            </div>
+            <p class="next-time">Next character tomorrow!</p>
+        </div>
+    </div>
+
+    <!-- Data script must load first to provide 'characters' and 'getDailyCharacterIndex' -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
